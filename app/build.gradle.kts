@@ -114,5 +114,6 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     add("robolectricAndroidAll", "org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
+    add("robolectricAndroidAll", "org.robolectric:android-all-instrumented:15-robolectric-12650502-i7")
     testImplementation(libs.androidx.test.core)
 }

@@ -22,7 +22,7 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
     }
 
     func schedule(alarm: AlarmModel) {
-        cancel(alarm: alarm)
+        cancel(alarm: alarm, includeSnooze: false)
         guard alarm.enabled, !alarm.isSpentOneTime else { return }
 
         if alarm.days == 0 {
@@ -40,10 +40,10 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
         }
     }
 
-    func cancel(alarm: AlarmModel) {
+    func cancel(alarm: AlarmModel, includeSnooze: Bool = true) {
         var identifiers = ["alarm-\(alarm.id)-once"]
         identifiers += (0..<7).map { "alarm-\(alarm.id)-day-\($0)" }
-        identifiers.append("snooze-\(alarm.id)")
+        if includeSnooze { identifiers.append("snooze-\(alarm.id)") }
         center.removePendingNotificationRequests(withIdentifiers: identifiers)
     }
 

@@ -81,7 +81,7 @@ struct TimerScreen: View {
         if remainingMs > 0 && hasActive {
             TimerStorage.endAt = Date().addingTimeInterval(Double(remainingMs) / 1000.0)
         } else {
-            let ms = Int64((Int(hours) ?? 0) * 3_600_000 + (Int(minutes) ?? 0) * 60_000 + (Int(seconds) ?? 0) * 1000)
+            let ms = Int64(timerNumber(hours) * 3_600_000 + timerNumber(minutes) * 60_000 + timerNumber(seconds) * 1000)
             guard ms > 0 else { return }
             remainingMs = ms
             TimerStorage.remainingMilliseconds = ms
@@ -131,6 +131,10 @@ struct TimerField: View {
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.appTextDim, lineWidth: 1))
             .clipShape(RoundedRectangle(cornerRadius: 8))
     }
+}
+
+private func timerNumber(_ value: String) -> Int {
+    NumberFormatter().number(from: value)?.intValue ?? Int(value) ?? 0
 }
 
 private func formatMilliseconds(_ ms: Int64) -> String {

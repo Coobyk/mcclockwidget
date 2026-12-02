@@ -2,8 +2,7 @@ import SwiftUI
 
 struct AlarmsScreen: View {
     @EnvironmentObject private var store: AlarmStore
-    @State private var editing: AlarmModel?
-    @State private var editingIsNew = false
+    @State private var editing: AlarmEditorContext?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -37,8 +36,7 @@ struct AlarmsScreen: View {
                                 store.delete(alarm)
                             },
                             open: {
-                                editing = alarm
-                                editingIsNew = false
+                                editing = AlarmEditorContext(alarm: alarm, isNew: false)
                             }
                         )
                     }
@@ -46,16 +44,17 @@ struct AlarmsScreen: View {
             }
 
             Button("Add alarm") {
-                editing = AlarmModel()
-                editingIsNew = true
+                editing = AlarmEditorContext(alarm: AlarmModel(), isNew: true)
             }
             .buttonStyle(McButtonStyle(primary: true))
         }
         .padding(20)
         .background(Color.appBg.ignoresSafeArea())
-        .toolbar(.hidden, for: .navigationBar)
-        .sheet(item: $editing) { alarm in
-            AlarmEditSheet(alarm: alarm, isNew: editingIsNew) { saved in
+        .navigationTitle("")
+        .toolbarBackground(Color.appBg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
+        .sheet(item: $editing) { context in
+            AlarmEditSheet(alarm: context.alarm, isNew: context.isNew) { saved in
                 store.save(saved)
                 if saved.enabled { NotificationManager.shared.schedule(alarm: saved) }
                 editing = nil
@@ -64,6 +63,14 @@ struct AlarmsScreen: View {
             }
         }
     }
+}
+
+
+struct AlarmEditorContext: Identifiable {
+    let alarm: AlarmModel
+    let isNew: Bool
+
+    var id: Int64 { alarm.id }
 }
 
 struct AlarmRow: View {

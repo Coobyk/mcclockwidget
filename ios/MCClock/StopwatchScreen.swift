@@ -69,7 +69,9 @@ struct StopwatchScreen: View {
         }
         .padding(24)
         .background(Color.appBg.ignoresSafeArea())
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationTitle("")
+        .toolbarBackground(Color.appBg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .onReceive(ticker) { date in
             if running { now = date }
         }

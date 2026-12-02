@@ -52,7 +52,9 @@ struct TimerScreen: View {
         }
         .padding(24)
         .background(Color.appBg.ignoresSafeArea())
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationTitle("")
+        .toolbarBackground(Color.appBg, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .onReceive(ticker) { _ in refresh() }
         .onAppear(perform: refresh)
     }

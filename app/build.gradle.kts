@@ -17,7 +17,8 @@ val keystorePassword: String? = System.getenv("MCCLOCK_KEYSTORE_PASSWORD")
 val keystoreAlias: String? = System.getenv("MCCLOCK_KEY_ALIAS")
 val keystoreKeyPassword: String? = System.getenv("MCCLOCK_KEY_PASSWORD")
 
-val robolectricAndroidAllConfiguration = configurations.create("robolectricAndroidAll")
+val robolectricRuntimeConfiguration = configurations.create("robolectricAndroidAllRuntime")
+val robolectricCompileConfiguration = configurations.create("robolectricAndroidAllCompile")
 val robolectricJarDir = layout.buildDirectory.dir("robolectric-jars")
 
 android {
@@ -88,7 +89,8 @@ android {
 // Resolve the Robolectric runtime through Gradle and point tests at the copy: MavenArtifactFetcher
 // otherwise downloads it itself at test time, outside Gradle's dependency cache and retry handling.
 val copyRobolectricAndroidAll = tasks.register<Copy>("copyRobolectricAndroidAll") {
-    from(robolectricAndroidAllConfiguration)
+    from(robolectricRuntimeConfiguration)
+    from(robolectricCompileConfiguration)
     into(robolectricJarDir)
 }
 
@@ -113,7 +115,7 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
-    add("robolectricAndroidAll", "org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
-    add("robolectricAndroidAll", "org.robolectric:android-all-instrumented:15-robolectric-12650502-i7")
+    add("robolectricAndroidAllRuntime", "org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
+    add("robolectricAndroidAllCompile", "org.robolectric:android-all-instrumented:15-robolectric-12650502-i7")
     testImplementation(libs.androidx.test.core)
 }

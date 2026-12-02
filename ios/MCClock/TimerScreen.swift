@@ -69,8 +69,9 @@ struct TimerScreen: View {
             remainingMs = max(0, Int64(endAt.timeIntervalSinceNow * 1000))
             if remainingMs == 0 {
                 running = false
-                TimerStorage.running = false
                 hasActive = false
+                TimerStorage.reset()
+                NotificationManager.shared.cancelTimer()
             }
         }
     }

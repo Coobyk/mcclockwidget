@@ -13,7 +13,7 @@ Native SwiftUI port of MCClockWidget with:
 
 ## Platform differences
 
-iOS does not expose Android's widget-pinning API, continuous background alarm ringing, or exact full-screen alarm activities to ordinary apps. Alarms and timer completion therefore use local notifications, and the Add to Home Screen button shows the manual widget-install steps. The clock maths, textures, layout, and foreground behavior otherwise follow the Android app.
+iOS does not expose Android's widget-pinning API, continuous background alarm ringing, or exact full-screen alarm activities to ordinary apps. Alarms and timer completion therefore use local notifications, and the Add to Home Screen button shows the manual widget-install steps. The clock maths, textures, layout, and foreground behavior otherwise follow the Android app. iOS can composite widgets over its own Home Screen material even when the widget background is transparent, so the dial may not visually float directly on the wallpaper the way the Android widget does.
 
 ## Build an unsigned IPA
 

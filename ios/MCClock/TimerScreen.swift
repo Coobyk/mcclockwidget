@@ -71,7 +71,6 @@ struct TimerScreen: View {
                 running = false
                 hasActive = false
                 TimerStorage.reset()
-                NotificationManager.shared.cancelTimer()
             }
         }
     }

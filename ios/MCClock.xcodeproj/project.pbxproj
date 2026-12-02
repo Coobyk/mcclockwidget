@@ -1,0 +1,498 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		177AF4DD7BC0F1FA952CA6E8 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DCBB81601EAACCEE278DE0E /* Theme.swift */; };
+		2AE04178C6A7D9C327EB8903 /* SharedAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0804DE31B5802AD8B82C0F39 /* SharedAssets.xcassets */; };
+		2D1DB7DA0EC5584F3FD2128C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B2ACA9D03FD3E5134EBA97AF /* Assets.xcassets */; };
+		2FBA94AFB8AFB8F3322E178E /* TimerScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61BC5941019D8A4D77EAB1F /* TimerScreen.swift */; };
+		3681D8B02C5C286D729CC8AC /* StopwatchScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4989BBC66EF3DD7165777294 /* StopwatchScreen.swift */; };
+		46B0E058F6EEB7F21CAACF0D /* MCClockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFA2EA89960586DEAF3846B5 /* MCClockApp.swift */; };
+		5F1008CECF6EDA55755B8CCB /* ClockUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF659B921EC40E80B3160425 /* ClockUtilities.swift */; };
+		675D918C92086701CA7A37D1 /* AlarmsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F2BDC2E46B97D0B913208BD /* AlarmsScreen.swift */; };
+		6A8927AB041FA051566670D8 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4210E8146FAE2E728F83429F /* NotificationManager.swift */; };
+		6C88DEFF3C88A86B8C6CE2D2 /* MinecraftTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0BE6B85D42C7304426E5D74 /* MinecraftTime.swift */; };
+		6EC2ADB09D05529EFDC6254E /* MCClockWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C624BA244384216820E12CB /* MCClockWidget.swift */; };
+		77EC19A7906B923AEE1606FC /* Silkscreen-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BC27166C04585247D11A0B45 /* Silkscreen-Bold.ttf */; };
+		9D77066C94DCC6F8AD8BAC3E /* SharedAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0804DE31B5802AD8B82C0F39 /* SharedAssets.xcassets */; };
+		BB6678F256D5141152D8F125 /* MinecraftTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0BE6B85D42C7304426E5D74 /* MinecraftTime.swift */; };
+		D1C106AC200116330024D6FA /* MCClockWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4A54485041D01DFBBC67E903 /* MCClockWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D92FD4BD58C73E194D129F2E /* Silkscreen-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BC27166C04585247D11A0B45 /* Silkscreen-Bold.ttf */; };
+		EFCE1A42ACBFCD417509C984 /* AlarmModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01C1FB270616DC1DD09DD0EB /* AlarmModels.swift */; };
+		FF81B3889433EC870FD71CE4 /* ClockUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF659B921EC40E80B3160425 /* ClockUtilities.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E4D8AB4C998A5FB164DECCBA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BBF1CED6FFA5E5C12A75DF5E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FFA2430F77047B8B084E92C2;
+			remoteInfo = MCClockWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		51F3D3B5B80A29D671C5B12A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D1C106AC200116330024D6FA /* MCClockWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		01C1FB270616DC1DD09DD0EB /* AlarmModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmModels.swift; sourceTree = "<group>"; };
+		0804DE31B5802AD8B82C0F39 /* SharedAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = SharedAssets.xcassets; sourceTree = "<group>"; };
+		2F2BDC2E46B97D0B913208BD /* AlarmsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmsScreen.swift; sourceTree = "<group>"; };
+		389866DF33CE3931D4182831 /* MCClock.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MCClock.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4210E8146FAE2E728F83429F /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		4989BBC66EF3DD7165777294 /* StopwatchScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StopwatchScreen.swift; sourceTree = "<group>"; };
+		4A54485041D01DFBBC67E903 /* MCClockWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MCClockWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4DCBB81601EAACCEE278DE0E /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		5D1226CEC8C1E89817C637DE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8C624BA244384216820E12CB /* MCClockWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MCClockWidget.swift; sourceTree = "<group>"; };
+		A61BC5941019D8A4D77EAB1F /* TimerScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerScreen.swift; sourceTree = "<group>"; };
+		B0BE6B85D42C7304426E5D74 /* MinecraftTime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinecraftTime.swift; sourceTree = "<group>"; };
+		B2ACA9D03FD3E5134EBA97AF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BC27166C04585247D11A0B45 /* Silkscreen-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Silkscreen-Bold.ttf"; sourceTree = "<group>"; };
+		BCF06EBC8DA55FB3BE8D5FB4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		CF659B921EC40E80B3160425 /* ClockUtilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockUtilities.swift; sourceTree = "<group>"; };
+		EFA2EA89960586DEAF3846B5 /* MCClockApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MCClockApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0E8F9480CEB9AAAFDB3BEFAB /* MCClock */ = {
+			isa = PBXGroup;
+			children = (
+				01C1FB270616DC1DD09DD0EB /* AlarmModels.swift */,
+				2F2BDC2E46B97D0B913208BD /* AlarmsScreen.swift */,
+				B2ACA9D03FD3E5134EBA97AF /* Assets.xcassets */,
+				BCF06EBC8DA55FB3BE8D5FB4 /* Info.plist */,
+				EFA2EA89960586DEAF3846B5 /* MCClockApp.swift */,
+				4210E8146FAE2E728F83429F /* NotificationManager.swift */,
+				4989BBC66EF3DD7165777294 /* StopwatchScreen.swift */,
+				4DCBB81601EAACCEE278DE0E /* Theme.swift */,
+				A61BC5941019D8A4D77EAB1F /* TimerScreen.swift */,
+			);
+			path = MCClock;
+			sourceTree = "<group>";
+		};
+		21100360F9AB43848A450647 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				389866DF33CE3931D4182831 /* MCClock.app */,
+				4A54485041D01DFBBC67E903 /* MCClockWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		41FDAD5AD97CC0542BBDE625 /* MCClockWidget */ = {
+			isa = PBXGroup;
+			children = (
+				5D1226CEC8C1E89817C637DE /* Info.plist */,
+				8C624BA244384216820E12CB /* MCClockWidget.swift */,
+			);
+			path = MCClockWidget;
+			sourceTree = "<group>";
+		};
+		93219942DB9E378931984C50 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				CF659B921EC40E80B3160425 /* ClockUtilities.swift */,
+				B0BE6B85D42C7304426E5D74 /* MinecraftTime.swift */,
+				0804DE31B5802AD8B82C0F39 /* SharedAssets.xcassets */,
+				BC27166C04585247D11A0B45 /* Silkscreen-Bold.ttf */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		BB76424BEAE351161CFD1495 = {
+			isa = PBXGroup;
+			children = (
+				0E8F9480CEB9AAAFDB3BEFAB /* MCClock */,
+				41FDAD5AD97CC0542BBDE625 /* MCClockWidget */,
+				93219942DB9E378931984C50 /* Shared */,
+				21100360F9AB43848A450647 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3B4B8F5EF5264D8DF8B8588A /* MCClock */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 904DA42ECA7D2298259FFD20 /* Build configuration list for PBXNativeTarget "MCClock" */;
+			buildPhases = (
+				8E9B585CFB4D565E0B661CBD /* Sources */,
+				29A29FBB0325CE72AE708A3B /* Resources */,
+				51F3D3B5B80A29D671C5B12A /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F45C9FFB89B36424ABA3D22C /* PBXTargetDependency */,
+			);
+			name = MCClock;
+			packageProductDependencies = (
+			);
+			productName = MCClock;
+			productReference = 389866DF33CE3931D4182831 /* MCClock.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FFA2430F77047B8B084E92C2 /* MCClockWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 39E0F49CEF02CC0033722F2C /* Build configuration list for PBXNativeTarget "MCClockWidget" */;
+			buildPhases = (
+				86CBD54BB5BAE2F8DE97E9CE /* Sources */,
+				226FFD7A8B979F52F753837B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MCClockWidget;
+			packageProductDependencies = (
+			);
+			productName = MCClockWidget;
+			productReference = 4A54485041D01DFBBC67E903 /* MCClockWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BBF1CED6FFA5E5C12A75DF5E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					3B4B8F5EF5264D8DF8B8588A = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					FFA2430F77047B8B084E92C2 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 89C277E32AC4D1C8706B53A5 /* Build configuration list for PBXProject "MCClock" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = BB76424BEAE351161CFD1495;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 21100360F9AB43848A450647 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3B4B8F5EF5264D8DF8B8588A /* MCClock */,
+				FFA2430F77047B8B084E92C2 /* MCClockWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		226FFD7A8B979F52F753837B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2AE04178C6A7D9C327EB8903 /* SharedAssets.xcassets in Resources */,
+				77EC19A7906B923AEE1606FC /* Silkscreen-Bold.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29A29FBB0325CE72AE708A3B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2D1DB7DA0EC5584F3FD2128C /* Assets.xcassets in Resources */,
+				9D77066C94DCC6F8AD8BAC3E /* SharedAssets.xcassets in Resources */,
+				D92FD4BD58C73E194D129F2E /* Silkscreen-Bold.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		86CBD54BB5BAE2F8DE97E9CE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5F1008CECF6EDA55755B8CCB /* ClockUtilities.swift in Sources */,
+				6EC2ADB09D05529EFDC6254E /* MCClockWidget.swift in Sources */,
+				BB6678F256D5141152D8F125 /* MinecraftTime.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8E9B585CFB4D565E0B661CBD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EFCE1A42ACBFCD417509C984 /* AlarmModels.swift in Sources */,
+				675D918C92086701CA7A37D1 /* AlarmsScreen.swift in Sources */,
+				FF81B3889433EC870FD71CE4 /* ClockUtilities.swift in Sources */,
+				46B0E058F6EEB7F21CAACF0D /* MCClockApp.swift in Sources */,
+				6C88DEFF3C88A86B8C6CE2D2 /* MinecraftTime.swift in Sources */,
+				6A8927AB041FA051566670D8 /* NotificationManager.swift in Sources */,
+				3681D8B02C5C286D729CC8AC /* StopwatchScreen.swift in Sources */,
+				177AF4DD7BC0F1FA952CA6E8 /* Theme.swift in Sources */,
+				2FBA94AFB8AFB8F3322E178E /* TimerScreen.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F45C9FFB89B36424ABA3D22C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FFA2430F77047B8B084E92C2 /* MCClockWidget */;
+			targetProxy = E4D8AB4C998A5FB164DECCBA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		61102568701390B526EFCD53 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = MCClock/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.coobyk.mc.clock;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		819540F01364A582030F3FFF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		881E1A97487026229053BC99 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = MCClockWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.coobyk.mc.clock.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8BC4E0394D86D53A73A0590E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AFA2D18403C467C9CF835ECE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = MCClock/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.coobyk.mc.clock;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F1A4D3687E9A6D55E0CFADEB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = MCClockWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.coobyk.mc.clock.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		39E0F49CEF02CC0033722F2C /* Build configuration list for PBXNativeTarget "MCClockWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1A4D3687E9A6D55E0CFADEB /* Debug */,
+				881E1A97487026229053BC99 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		89C277E32AC4D1C8706B53A5 /* Build configuration list for PBXProject "MCClock" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8BC4E0394D86D53A73A0590E /* Debug */,
+				819540F01364A582030F3FFF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		904DA42ECA7D2298259FFD20 /* Build configuration list for PBXNativeTarget "MCClock" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AFA2D18403C467C9CF835ECE /* Debug */,
+				61102568701390B526EFCD53 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = BBF1CED6FFA5E5C12A75DF5E /* Project object */;
+}

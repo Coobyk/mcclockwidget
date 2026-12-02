@@ -28,6 +28,7 @@ struct AlarmsScreen: View {
                             toggle: { enabled in
                                 var copy = alarm
                                 copy.enabled = enabled
+                                if enabled && copy.isSpentOneTime { copy.createdAt = Date() }
                                 store.save(copy)
                                 if enabled { NotificationManager.shared.schedule(alarm: copy) } else { NotificationManager.shared.cancel(alarm: copy) }
                             },

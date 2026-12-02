@@ -8,6 +8,29 @@ struct AlarmModel: Codable, Identifiable, Equatable {
     var enabled: Bool = true
     var days: Int = 0
     var snoozeMinutes: Int = 10
+    var createdAt: Date = Date()
+
+    enum CodingKeys: String, CodingKey {
+        case id, hour, minute, label, enabled, days, snoozeMinutes, createdAt
+    }
+
+    init() {}
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decodeIfPresent(Int64.self, forKey: .id) ?? Int64(Date().timeIntervalSince1970 * 1000)
+        hour = try container.decodeIfPresent(Int.self, forKey: .hour) ?? 7
+        minute = try container.decodeIfPresent(Int.self, forKey: .minute) ?? 0
+        label = try container.decodeIfPresent(String.self, forKey: .label) ?? ""
+        enabled = try container.decodeIfPresent(Bool.self, forKey: .enabled) ?? true
+        days = try container.decodeIfPresent(Int.self, forKey: .days) ?? 0
+        snoozeMinutes = try container.decodeIfPresent(Int.self, forKey: .snoozeMinutes) ?? 10
+        createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt) ?? Date()
+    }
+
+    var isSpentOneTime: Bool {
+        days == 0 && nextTriggerDate(from: createdAt) <= Date()
+    }
 
     func nextTriggerDate(from date: Date = Date()) -> Date {
         let calendar = Calendar.current
@@ -55,7 +78,12 @@ final class AlarmStore: ObservableObject {
             alarms = []
             return
         }
-        alarms = decoded
+        var migrated = decoded
+        for index in migrated.indices where migrated[index].isSpentOneTime && migrated[index].enabled {
+            migrated[index].enabled = false
+        }
+        alarms = migrated
+        if migrated != decoded { persist() }
     }
 
     func save(_ alarm: AlarmModel) {

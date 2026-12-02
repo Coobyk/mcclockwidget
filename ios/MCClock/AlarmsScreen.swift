@@ -183,10 +183,16 @@ struct AlarmEditSheet: View {
                     Button("Save") {
                         var alarm = original
                         let components = Calendar.current.dateComponents([.hour, .minute], from: time)
-                        alarm.hour = components.hour ?? alarm.hour
-                        alarm.minute = components.minute ?? alarm.minute
+                        let newHour = components.hour ?? alarm.hour
+                        let newMinute = components.minute ?? alarm.minute
+                        let newDays = enabledDays.enumerated().reduce(0) { $1.element ? $0 | (1 << $1.offset) : $0 }
+                        if isNew || newHour != original.hour || newMinute != original.minute || newDays != original.days {
+                            alarm.createdAt = Date()
+                        }
+                        alarm.hour = newHour
+                        alarm.minute = newMinute
                         alarm.label = label.trimmingCharacters(in: .whitespacesAndNewlines)
-                        alarm.days = enabledDays.enumerated().reduce(0) { $1.element ? $0 | (1 << $1.offset) : $0 }
+                        alarm.days = newDays
                         save(alarm)
                     }
                     .fontWeight(.bold)

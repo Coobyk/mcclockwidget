@@ -23,10 +23,10 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
 
     func schedule(alarm: AlarmModel) {
         cancel(alarm: alarm)
-        guard alarm.enabled else { return }
+        guard alarm.enabled, !alarm.isSpentOneTime else { return }
 
         if alarm.days == 0 {
-            let date = alarm.nextTriggerDate()
+            let date = alarm.nextTriggerDate(from: alarm.createdAt)
             let components = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
             scheduleAlarmContent(alarm: alarm, identifier: "alarm-\(alarm.id)-once", components: components, repeats: false)
         } else {

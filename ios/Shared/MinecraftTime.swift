@@ -20,8 +20,9 @@ enum MinecraftTime {
     }
 
     static func dayTime(for date: Date) -> Double {
-        let start = Calendar.current.startOfDay(for: date)
-        let seconds = date.timeIntervalSince(start)
+        let components = Calendar.current.dateComponents([.hour, .minute, .second, .nanosecond], from: date)
+        let seconds = Double((components.hour ?? 0) * 3_600 + (components.minute ?? 0) * 60 + (components.second ?? 0))
+            + Double(components.nanosecond ?? 0) / 1_000_000_000.0
         let ticks = seconds / 86_400.0 * dayTicks - 6_000.0
         return modulo(ticks, dayTicks)
     }

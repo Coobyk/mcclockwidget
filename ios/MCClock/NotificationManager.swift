@@ -43,6 +43,7 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
     func cancel(alarm: AlarmModel) {
         var identifiers = ["alarm-\(alarm.id)-once"]
         identifiers += (0..<7).map { "alarm-\(alarm.id)-day-\($0)" }
+        identifiers.append("snooze-\(alarm.id)")
         center.removePendingNotificationRequests(withIdentifiers: identifiers)
     }
 
@@ -89,6 +90,12 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
         content.categoryIdentifier = "alarm"
         content.userInfo = source.userInfo
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 600, repeats: false)
-        try? await center.add(UNNotificationRequest(identifier: "snooze-\(UUID().uuidString)", content: content, trigger: trigger))
+        let identifier: String
+        if let alarmID = source.userInfo["alarmID"] as? NSNumber {
+            identifier = "snooze-\(alarmID.int64Value)"
+        } else {
+            identifier = "snooze-\(UUID().uuidString)"
+        }
+        try? await center.add(UNNotificationRequest(identifier: identifier, content: content, trigger: trigger))
     }
 }

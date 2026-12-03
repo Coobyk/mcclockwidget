@@ -17,6 +17,10 @@ val keystorePassword: String? = System.getenv("MCCLOCK_KEYSTORE_PASSWORD")
 val keystoreAlias: String? = System.getenv("MCCLOCK_KEY_ALIAS")
 val keystoreKeyPassword: String? = System.getenv("MCCLOCK_KEY_PASSWORD")
 
+val robolectricRuntimeConfiguration = configurations.create("robolectricAndroidAllRuntime")
+val robolectricCompileConfiguration = configurations.create("robolectricAndroidAllCompile")
+val robolectricJarDir = layout.buildDirectory.dir("robolectric-jars")
+
 android {
     namespace = "com.coobyk.mc.clock"
     compileSdk = 35
@@ -82,7 +86,17 @@ android {
 // and CI uploads that directory. Declaring it as a task output means the Gradle build cache restores
 // the PNGs on a cache hit; left undeclared they simply do not exist whenever the test task is not
 // actually executed, which is how the upload step came to fail on an otherwise green build.
+// Resolve the Robolectric runtime through Gradle and point tests at the copy: MavenArtifactFetcher
+// otherwise downloads it itself at test time, outside Gradle's dependency cache and retry handling.
+val copyRobolectricAndroidAll = tasks.register<Copy>("copyRobolectricAndroidAll") {
+    from(robolectricRuntimeConfiguration)
+    from(robolectricCompileConfiguration)
+    into(robolectricJarDir)
+}
+
 tasks.withType<Test>().configureEach {
+    dependsOn(copyRobolectricAndroidAll)
+    systemProperty("robolectric.dependency.dir", robolectricJarDir.get().asFile.absolutePath)
     outputs.dir(layout.buildDirectory.dir("widget-renders"))
 }
 
@@ -101,5 +115,7 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
+    add("robolectricAndroidAllRuntime", "org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
+    add("robolectricAndroidAllCompile", "org.robolectric:android-all-instrumented:15-robolectric-12650502-i7")
     testImplementation(libs.androidx.test.core)
 }
